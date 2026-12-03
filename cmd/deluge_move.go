@@ -43,9 +43,9 @@ func delugeMoveCmdRun(cmd *cobra.Command, args []string) {
 	// Do not allow this.
 	if os.Getenv("MSYSTEM") != "" {
 		if os.Getenv("MSYS_NO_PATHCONV") != "1" {
-			stdoutLogger.Printf("Warning: MSYSTEM=%s, msys path conversion is in effect\n", os.Getenv("MSYSTEM"))
+			logf("Warning: MSYS2 path conversion in effect, path=%s\n", path)
 			if !force {
-				fatalError(fmt.Errorf("msys path conversion in effect, rerun with MSYS_NO_PATHCONV=1 or --force"))
+				fatalError(fmt.Errorf("Rerun with MSYS_NO_PATHCONV=1 or --force to allow it\n"))
 			}
 		}
 	}

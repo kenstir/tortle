@@ -121,7 +121,7 @@ func qbitListCmdRun(cmd *cobra.Command, args []string) {
 
 func qbitList(ctx context.Context, client internal.QbitClientInterface, hashes []string, opts ListOptions) error {
 	// connect
-	err := client.LoginCtx(context.Background())
+	err := client.LoginCtx(ctx)
 	if err != nil {
 		return err
 	}

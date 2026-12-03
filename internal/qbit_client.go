@@ -13,11 +13,12 @@ import (
 type QbitClientInterface interface {
 	LoginCtx(context.Context) error
 	DeleteTorrentsCtx(context.Context, []string, bool) error
-	GetTransferInfoCtx(ctx context.Context) (*qbittorrent.TransferInfo, error)
+	GetTransferInfoCtx(context.Context) (*qbittorrent.TransferInfo, error)
 	GetTorrentsCtx(context.Context, qbittorrent.TorrentFilterOptions) ([]qbittorrent.Torrent, error)
 	GetTorrentTrackersCtx(context.Context, string) ([]qbittorrent.TorrentTracker, error)
 	GetTorrentPropertiesCtx(context.Context, string) (qbittorrent.TorrentProperties, error)
 	ReAnnounceTorrentsCtx(context.Context, []string) error
+	SetLocationCtx(ctx context.Context, hashes []string, location string) error
 }
 
 type QbitClient struct {
@@ -57,4 +58,8 @@ func (qc *QbitClient) LoginCtx(ctx context.Context) error {
 
 func (qc *QbitClient) ReAnnounceTorrentsCtx(ctx context.Context, hashes []string) error {
 	return qc.client.ReAnnounceTorrentsCtx(ctx, hashes)
+}
+
+func (qc *QbitClient) SetLocationCtx(ctx context.Context, hashes []string, location string) error {
+	return qc.client.SetLocationCtx(ctx, hashes, location)
 }
