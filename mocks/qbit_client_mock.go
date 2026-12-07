@@ -50,3 +50,8 @@ func (_m *QbitMockClient) ReAnnounceTorrentsCtx(ctx context.Context, hashes []st
 	args := _m.Called(ctx, hashes)
 	return args.Error(0)
 }
+
+func (_m *QbitMockClient) SetLocationCtx(ctx context.Context, hashes []string, location string) error {
+	args := _m.Called(ctx, hashes, location)
+	return args.Error(0)
+}
